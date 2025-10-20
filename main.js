@@ -6,21 +6,21 @@ function el(id) { return document.getElementById(id); }
 
 function random(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
-// Added logBattle function using destructuring
+
 function logBattle({ attacker, target, damage, remainingHp }) {
     const logsDiv = el('logs');
     if (!logsDiv) return;
-    // Если массив logs из logs.js доступен — берем случайный шаблон
+
     let text = '';
     if (typeof logs !== 'undefined' && Array.isArray(logs) && logs.length > 0) {
         const idx = random(0, logs.length - 1);
         const template = logs[idx];
-        // Заменяем маркеры [ПЕРСОНАЖ №1] на attacker и [ПЕРСОНАЖ №2] на target
+
         text = template.replace(/\[ПЕРСОНАЖ №1\]/g, attacker).replace(/\[ПЕРСОНАЖ №2\]/g, target);
     } else {
         text = `${attacker} атакував ${target}`;
     }
-    // Добавляем информацию о уроне и оставшихся hp
+
     text += ` — втрата ${damage}, залишилось ${remainingHp} HP`;
 
     const p = document.createElement('p');
@@ -28,7 +28,7 @@ function logBattle({ attacker, target, damage, remainingHp }) {
     logsDiv.insertBefore(p, logsDiv.firstChild);
 }
 
-// generateLog реализован в logs.js
+
 
 const fighterMethods = {
     takeDamage(amount) {
@@ -93,3 +93,4 @@ document.addEventListener('DOMContentLoaded', () => {
         logBattle({ attacker: 'Битва', target: n2, damage: d2, remainingHp: enemy2.hp });
     });
 });
+
